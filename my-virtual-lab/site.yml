@@ -1,0 +1,47 @@
+---
+- name: Configure Network Subnets Automatically
+  hosts: routers
+  gather_facts: no
+
+  tasks:
+    - name: Create Management Subnet (VLAN 10)
+      vyos.vyos.vyos_interfaces:
+        config:
+          - name: eth1.10
+            description: Management_Zone
+            enabled: true
+
+    - name: Assign IP to VLAN 10
+      vyos.vyos.vyos_l3_interfaces:
+        config:
+          - name: eth1.10
+            ipv4:
+              - address: 192.168.10.1/24
+
+    - name: Create Public Server Subnet (VLAN 20)
+      vyos.vyos.vyos_interfaces:
+        config:
+          - name: eth1.20
+            description: Public_DMZ_Zone
+            enabled: true
+
+    - name: Assign IP to VLAN 20
+      vyos.vyos.vyos_l3_interfaces:
+        config:
+          - name: eth1.20
+            ipv4:
+              - address: 192.168.20.1/24
+
+    - name: Create Employee Subnet (VLAN 30)
+      vyos.vyos.vyos_interfaces:
+        config:
+          - name: eth1.30
+            description: Employee_Corporate_Zone
+            enabled: true
+
+    - name: Assign IP to VLAN 30
+      vyos.vyos.vyos_l3_interfaces:
+        config:
+          - name: eth1.30
+            ipv4:
+              - address: 192.168.30.1/24
